@@ -1,0 +1,27 @@
+Heap sort is an in-place, comparison-based sorting algorithm that uses a binary heap (usually a max-heap for ascending order) to repeatedly pull the largest element to the end of the array. It guarantees \(O(n \log n)\) time in the worst case with O(1) extra space, though it isn't stable.         
+How the Code Works
+
+Heap Sort treats a standard Python list as a binary tree where every parent node at index i has:
+• Left child at index 2 * i + 1
+• Right child at index 2 * i + 2
+
+1. heapify(arr, heap_size, root_index)
+
+This helper function maintains the Max-Heap property (every parent node is greater than or equal to its children).
+• It compares the parent node (root_index) with its left and right children.
+• If one of the children is larger, it swaps the parent with the largest child.
+• Because swapping might break the heap structure lower down in that subtree, it recursively calls heapify on the affected child node until the value settles into its proper spot.
+
+2. Building the Max-Heap (for i in range(n // 2 - 1, -1, -1))
+
+Before sorting, the raw array must be converted into a valid Max-Heap.
+• Why n // 2 - 1? Leaf nodes (the bottom half of the tree) have no children, so they are already valid heaps by themselves. Index n // 2 - 1 is the exact position of the last parent (non-leaf) node.
+• Moving backward from n // 2 - 1 up to 0 guarantees that every subtree is heapified from the bottom up, placing the overall maximum value at arr[0].
+
+3. Extracting and Sorting (for end in range(n - 1, 0, -1))
+
+Once the Max-Heap is built, the largest number is guaranteed to be at the root (arr[0]).
+• Swap to end. It swaps arr[0] with the last unsorted element (arr[end]). That largest element is now locked in its final sorted position at the back of the list.
+• Shrink and fix. It reduces the active heap_size to end (ignoring the already-sorted elements at the back) and calls heapify(arr, end, 0) to push the next-largest number up to arr[0].                
+
+
